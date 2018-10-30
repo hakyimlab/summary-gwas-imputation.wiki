@@ -83,7 +83,7 @@ chr1_13526_C_T_b38      0       1       0  ...
 ```
 i.e. A file where the first column is the variant id, and the following columns are the dosages for the individuals in the sample. Each row is one variant.
 
-The file used in our main application was generated from the GTEx `vcf`dosage file using command line tools:
+The file used in our main application was generated from the GTEx `vcf`dosage file using command line tools (`bcf_tools `awk`, `python`):
 
 ```bash
 filter_and_convert ()
