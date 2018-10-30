@@ -35,7 +35,7 @@ chromosome	position	id	allele_0	allele_1	allele_1_frequency	rsid
 1	13550	chr1_13550_G_A_b38	G	A	0.017316017299890518	rs554008981
 . . .
 ```
-
+We refer to this as `reference metadata compilation`.
 
 # Genotype compilation
 
@@ -56,6 +56,7 @@ python3 $REPO/model_training_genotype_to_parquet.py \
 -`--inpute_to_mean` instructs the script to replace missing values in the genotype with the sample mean. This is so because many dependent tools can't handle `NA` (COLOC I'm looking at you)
 - `--split_by_chromosome` will generate one output file per chromosome. Although this is optional, it is recommended. Insane amounts of memory.
 - `--only_in_key` instructs to discard any variants absent from the snp annotation file. So, this is an easy place to exclude variants.
+- `-snp_annotation_file`: this file is mostly used to map from reference ids to RSIDS. (i.e. gtex has variants named like `chr1_10407_C_g_b38`). Passing `METADATA` flag specifies to use a file as output from the metadata reference compilation described earlier.
 
 This script takes insane amounts of memory to run, when finishing the output format writing. Splitting by chromosome helps alleviate this problem.
 
