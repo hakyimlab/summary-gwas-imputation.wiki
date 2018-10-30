@@ -1,5 +1,6 @@
 # Prerequisites
-We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with all dependencies. We assume a UNIX+Bash environment with the following environment variables:
+
+We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with many dependencies (numpy, pandas, pyarrow, etc - see specific WIKI entry). We assume a UNIX+Bash environment with the following environment variables:
 
 ```
 REPO=/path/to/your/repo
@@ -70,3 +71,40 @@ We support from optional arguments concerning different weid cases in some GWAS 
 - `-fill_from_snp_info`: use a SNP definition file (as specified in the prerequisites) to fill the chromosomal coordinates of your file if they are missing.
 - `-enforce_numeric_columns`: I have ran across public GWAS that contain random strings in the results file. This flag will force `zscore`, `pvalue`, `beta`, `se`, `or` columns to be strictly numeric or `NA`.
 - `-input_pvalue_fix`: some gwas contain pvalues that are way too small for some platforms (i.e. `10^{-500}`). This will put a lower threhsold of resolution: smaller p-values will be converted to the specified value. The default is `10^-50`. Use `0` to disable this behavior.
+
+# GWAS summary stats imputation
+
+The script `gwas_summary_imputation.py` imputes missing summary stats (actually, their `zscore`) using the covariance of the reference data set and the existing summary stats, within a specification of a **region** (such as Berissa & Pickrell's approximately independent LD blocks, appropriately lifted over). The underlying algorithm is the one from DIST and IMPG.
+
+Some other operations are performed.
+
+**Palindromic snp correction**. Palindromic snps (i.e `C G`, `A T`) are excluded from the input on account of possible strand ambiguity. They are imputed, and the end result is the original palindromic `zscore` absolute value and the sign obtained when imputing it.
+
+```
+python3 $REPO/gwas_summary_imputation.py \
+-by_region_file $DATA/eur_ld.bed.gz \
+-gwas_file $DATA/formatted_gwas/GIANT_HEIGHT.txt.gz \
+-parquet_genotype $DATA/reference/parquet_eur_maf0.01_biallelic/gtex_v8_eur_itm.chr1.variants.parquet \
+-parquet_genotype_metadata $DATA/reference/parquet_eur_maf0.01_biallelic/gtex_v8_eur_itm.variants_metadata.parquet \
+-window 100000 \
+-parsimony 7 \
+-chromosome 1 \
+-regularization 0.1 \
+-frequency_filter 0.01 \
+-sub_batches 10 \
+-sub_batch 0 \
+--standardise_dosages \
+-output results_summary_imputation/GIANT_HEIGHT_chr1_sb0_reg0.1_ff0.01_by_region.txt.gz
+```
+This script takes as input a harmonized GWAS as in the previous section; and a reference panel as discussed in prerequisites.
+
+- `-window` argument specifies to include additional variants, this many bases around each region, when imputing. This is a safety measure; typically the variants outside each region have very little correlation and thus, little impact in the imputation
+- `-chromosome`: restrict the imputation to variants in a specific chromosome. This is useful to split the imputation job into smaller pieces.
+- `-regularization`: Use a Ridge-like regularization when inverting the covariance matrix (i.e. add a small number to the diagonal)
+- `frequency`: use only variants that exceed this MAF threshold.
+- `-sub_batches`: used to split an imputation job into smaller ones. This splits the list of available regions (or regions in this chromosome) into smaller subsets.
+- `-sub_batch`: which subset of regions to compute.
+- `--keep_palindromic_imputation`: Option: report the imputed palindromic zscores.
+- `--use_palindromic_snps`: Option: keep palindromic snps in the input.
+- `--standardise_dosages`: Transform dosages to `N(0,1)` distribution. Effectively replaces covariance matrix with correlation matrix.
+- `--cache_variants`: this option does not alter the results: this is a runtime option that will cause each job to consume more memory, but run faster.
