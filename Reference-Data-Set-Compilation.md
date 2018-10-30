@@ -122,5 +122,5 @@ echo "Ending at $NOW"
 
 filter_and_convert $DATA/GTEx_Analysis_2017-06-05_v8_WholeGenomeSeq_838Indiv_Analysis_Freeze.SHAPEIT2_phased.vcf.gz $DATA/samples.txt  $DATA/gtex_v8_eur_filtered.txt.gz
 ```
-where `samples.txt` is a simple text file containinigg a whitelist of individuals to include in the final product. We used this whitelist to restrict to European-ancestry individuals, thus bounding variability in the sample.
+where `samples.txt` is a simple text file containing a whitelist of individuals to include in the final product. We used this whitelist to restrict to European-ancestry individuals, thus bounding variability in the sample.
 
