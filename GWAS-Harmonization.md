@@ -1,0 +1,72 @@
+# Prerequisites
+We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with all dependencies. We assume a UNIX+Bash environment with the following environment variables:
+
+```
+REPO=/path/to/your/repo
+DATA=/path/to/your/data
+```
+
+In the following, feel free to replace `$REPO` and `$DATA` with the actual paths in your system.
+The application behind the following uses GTEx data as genotype reference panel.
+
+We assume that a metadata file was generated, as specified in the *Variant selection* subsection [described here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation#variant-selectionvariant-metadata).
+
+Depending on your particular use case, you might need a:
+- SNP definition file: a (gzipped) text file defining a variants chromosomal coordinates:
+```
+chromosome      start   end     name
+chr10   50325   50325   rs10221297
+. . .
+```
+We used trimmed-down versions of the dbSNP files (like `http://hgdownload.cse.ucsc.edu/goldenpath/hg18/database/snp130.txt.gz`)
+
+-A Liftover chain: this files allows to map from an older GWAS human genome of choice to a newer reference genome. You can get those here: `http://hgdownload.cse.ucsc.edu/goldenpath/hg19/liftOver/`
+
+# GWAS Summary Statistics harmonization
+
+We refer to **harmonization** as a step that makes a gwas summary statistics data set compatible with the reference panel set of choice for your choice. It might be the case that a public GWAS of interest is defined on a specific version of the Human Genome that is old (i.e. `hg18`) while the reference panel uses a newer one (i.e. `GRCh38`). The universe of variants is different in both Human Genome references.
+
+You might also notice that your GWAS lacks the relevant chromosomal coordinates needed to `lift over` from an older Humen Genome. Also, there might be format inconsistencies that break a reasonable parser. The zoology of public GWAS data sets is more messed up than a taxonomy of the Cthulhu Mythos.
+
+Despair not! There is a script to tame such horrors as await the poor soul that ventures into the public GWAS nightmare of data sets. *Note that we eagerly await any contribution a user may make in this effort: if a parsing feature is found in need, please let us know.*
+
+Without further ado, let us show how you would batter a wild GWAS text file into submission:
+
+```
+python3 $REPO/gwas_parsing.py \
+-gwas_file $DATA/GLGC/jointGwasMc_LDL.txt.gz \
+-output_column_map rsid variant_id \
+-output_column_map A2 non_effect_allele \
+-output_column_map A1 effect_allele \
+-output_column_map beta effect_size \
+-output_column_map P-value pvalue \
+-output_column_map se standard_error \
+-output_column_map SNP_hg19 chr_pos \
+-split_column chr_pos ':' chromosome position \
+-output_column_map N sample_size \
+-output_order variant_id panel_variant_id chromosome position effect_allele non_effect_allele frequency pvalue zscore effect_size standard_error sample_size n_cases \
+-liftover $DATA/liftover/hg19ToHg38.over.chain.gz \
+-snp_reference_metadata $DATA/gtex_v8_eur_filtered_maf0.01_monoallelic_variants.txt.gz METADATA \
+-output results_gwas/GLGC_Mc_LDL.txt.g
+```
+
+An explanation is in order. 
+
+-The arguments looking like `-output_column_map A1 effect_allele` merely specify how to convert column names between input GWAS and the desired output. So, they allow to convert to specific formats.
+- `-output_order` is just that: the order you want for the output columns.
+- `-split_column`: use this to split a column that contains a composite of values. In this example, the chromosomal coordinate is specified in each entry as `chr1:10507`, and it can be split into prettier columns.
+- `-lift_over` If a Liftover chain file is given, conversion to newer reference will be performed. This is optional.
+- `-snp_reference_metadata` a file with reference metadata. If the flag `METADATA` is passed, the file is expected to be the output [described here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation#variant-selectionvariant-metadata). This file is **optional**. If you provide such a file, the output will contain only entries successfully mapped to the reference data set. If your GWAS file has no frequency column (or missing values in it), frequencies will be filled with those found in the reference panel. Input variants are matched to the reference panel if they coincide in chromosome, position and reference/effect alleles. Swapped alleles (i.e GWAS states  `C T` and reference states `T C` suffer a `zscore` and `effect_size` change of sign, and frequency mapped to `1-f`)
+
+Other supported options are:
+- `--snp_info_blacklist` USe this to exclude a specific list of variants from the output.
+- `--chromosome_format`: use this if your input GWAS only contains the chromosome number and you want to convert to `chr1` for example. Please note that this repository' tools mostly expect GWAS to have chromosomes in this format.
+- `--insert_value`: allows to add a new column to the output with a specific value. i.e.e `--insert_value n_cases 34840 --insert_value sample_size 149461` for a case/control study.
+
+We support from optional arguments concerning different weid cases in some GWAS out there:
+
+- `-separator`: We expect GWAS columns to be split with tabs. Sometimes the GWAS are CSVs. Use this parameter if the GWAs is not tab-separated.
+- `-skip_until_header`: some GWAS files state they are gzip-compressed text files when they are not. they are actually tar.gz files with a wrong extension. Or they might had been gzipped with a buggy version of gzlib library (like the one used in older MAC OS; Apple, you stink). With this option, you instruct the code to skip the initial contents of a gzipped file until a particular string is found (i.e. the expected data header)
+- `-fill_from_snp_info`: use a SNP definition file (as specified in the prerequisites) to fill the chromosomal coordinates of your file if they are missing.
+- `-enforce_numeric_columns`: I have ran across public GWAS that contain random strings in the results file. This flag will force `zscore`, `pvalue`, `beta`, `se`, `or` columns to be strictly numeric or `NA`.
+- `-input_pvalue_fix`: some gwas contain pvalues that are way too small for some platforms (i.e. `10^{-500}`). This will put a lower threhsold of resolution: smaller p-values will be converted to the specified value. The default is `10^-50`. Use `0` to disable this behavior.
