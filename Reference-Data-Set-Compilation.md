@@ -1,6 +1,6 @@
 # Prerequisites
 
-We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with all dependencies. We assume a UNIX+Bash environment with the following environment variables:
+We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with many dependencies (numpy, pandas, pyarrow, etc - see specific WIKI entry). We assume a UNIX+Bash environment with the following environment variables:
 
 ```
 REPO=/path/to/your/repo
