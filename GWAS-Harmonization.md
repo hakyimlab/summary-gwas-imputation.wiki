@@ -108,3 +108,19 @@ This script takes as input a harmonized GWAS as in the previous section; and a r
 - `--use_palindromic_snps`: Option: keep palindromic snps in the input.
 - `--standardise_dosages`: Transform dosages to `N(0,1)` distribution. Effectively replaces covariance matrix with correlation matrix.
 - `--cache_variants`: this option does not alter the results: this is a runtime option that will cause each job to consume more memory, but run faster.
+
+# GWAS summary stats post-processing
+
+It is most likely the GWAS imputation step was carried in a bunch of sub-jobs. This will output lots of results files, each containing the imputation results for a few regions. After that, the sub-results can be integrated with the original GWAS to produce a friendly file containing all the imputation products.
+
+```bash
+python3 $REPO/gwas_summary_imputation_postprocess.py \
+-gwas_file $DATA/formatted_gwas_hg38_1.2/GLGC_Mc_LDL.txt.gz \
+-folder results_summary_imputation \
+-pattern GLGC_Mc_LDL.* \
+-parsimony 7 \
+-output processed_summary_imputation/imputed_GLGC_Mc_LDL.txt.gz
+```
+
+The output file will contain the imputed variants and those original variants used as imputation input.
+The optional flag `--keep_all_observed` will also output the original entries for imputed variants.
