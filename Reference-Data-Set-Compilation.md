@@ -10,7 +10,7 @@ DATA=/path/to/your/data
 In the following, feel free to replace `$REPO` and `$DATA` with the actual paths in your system.
 The application behind the following uses GTEx data as genotype reference panel.
 
-#Purpose
+# Purpose
 
 To convert input genotype data into a compiled data set to be used as **reference panel** for the rest of the tools in this repository. Some tools require actual genotypes; some only require variant metadata; some need both.
 
