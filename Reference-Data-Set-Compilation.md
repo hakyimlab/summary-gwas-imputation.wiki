@@ -1,3 +1,7 @@
+# Purpose
+
+To convert input genotype data into a compiled data set to be used as **reference panel** for the rest of the tools in this repository. Some tools require actual genotypes; some only require variant metadata; some need both.
+
 # Prerequisites
 
 We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with many dependencies (numpy, pandas, pyarrow, etc - see specific WIKI entry). We assume a UNIX+Bash environment with the following environment variables:
@@ -9,10 +13,6 @@ DATA=/path/to/your/data
 
 In the following, feel free to replace `$REPO` and `$DATA` with the actual paths in your system.
 The application behind the following uses GTEx data as genotype reference panel.
-
-# Purpose
-
-To convert input genotype data into a compiled data set to be used as **reference panel** for the rest of the tools in this repository. Some tools require actual genotypes; some only require variant metadata; some need both.
 
 # Variant selection/Variant metadata
 
