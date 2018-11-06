@@ -24,6 +24,18 @@ If you want to avoid the hassle of going through the harmonization step, you can
 
 Optionally, a data set can contain a column `sample_size` (number of individuals in the GWAS) per variant, in case a meta-analysis with different variant availability was used.
 
+The supported eQTL file format is the one from the "allpairs" GTEX eQTL summary stats, that look like this:
+
+```
+gene_id    variant_id    tss_distance    ma_samples    ma_count    maf    pval_nominal    slope    slope_se
+ENSG00000227232.5    chr1_13550_G_A_b38    -16003    19    19    0.0141791    0.84    0.15    0.07
+ENSG00000227232.5    chr1_14671_G_C_b38    -14882    17    17    0.0126866    0.17    -0.028   0.58
+ENSG00000227232.5    chr1_14677_G_A_b38    -14876    69    69    0.0514925    0.99    -0.99    0.0.99
+. . .
+```
+These eQTL file contain, for every gene of interest, all variants tested for association with its expression values.
+
+
 # Running coloc
 
 Coloc supports multiple argument combinations and our scripts allows for some of them.
