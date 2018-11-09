@@ -33,7 +33,7 @@ ENSG00000227232.5    chr1_14671_G_C_b38    -14882    17    17    0.0126866    0.
 ENSG00000227232.5    chr1_14677_G_A_b38    -14876    69    69    0.0514925    0.99    -0.99    0.0.99
 . . .
 ```
-These eQTL file contain, for every gene of interest, all variants tested for association with its expression values.
+These eQTL file contain, for every gene of interest, all variants tested for association with its expression values. Only `gene_id`, `maf`, `slope` and `slope_se` are necessary. All entries for a given gene must be contiguous.
 
 
 # Running coloc
