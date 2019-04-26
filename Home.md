@@ -7,7 +7,7 @@ You can find a wide array of assorted command line tools to perform genomic anal
 # Imputing GWAS summary statistics
 
 Check the following wiki entries:
-1) [assemble a genotype reference](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization)
+1) [assemble a genotype reference](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation)
 2) [Impute summary statistics missing variants](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation)
 
 # Running Coloc
