@@ -17,7 +17,8 @@ The application behind the following uses GTEx data as genotype reference panel.
 The script assumes a GWAS summary statistics results file in the format of the [Harmonization tools](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation). This can either be a plainly formatted GWAS, or an imputed GWAS file.
 
 If you want to avoid the hassle of going through the harmonization step, you can build your own GWAS summary stats info. You need 5 columns:
--`variant_id` matching entries in the eQTL
+
+- `variant_id` matching entries in the eQTL
 - `effect_size`: gwas effect size
 - `standard_error`: standard error of the effect size
 - `frequency`: frequency of each variant.
