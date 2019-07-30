@@ -18,7 +18,7 @@ The script assumes a GWAS summary statistics results file in the format of the [
 
 If you want to avoid the hassle of going through the harmonization step, you can build your own GWAS summary stats info. You need 4 columns:
 
-- `panel_variant_id` matching entries in the eQTL
+- `panel_variant_id` matching entries' variant ids from the eQTL. 
 - `effect_size`: gwas effect size
 - `standard_error`: standard error of the effect size
 - `frequency`: frequency of each variant.
