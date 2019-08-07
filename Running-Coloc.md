@@ -26,6 +26,8 @@ If you want to avoid the hassle of going through the harmonization step, you can
 Optionally, a data set can contain a column `sample_size` (number of individuals in the GWAS) per variant, in case a meta-analysis with different variant availability was used. Here follows an example:
 
 ```
+#sample GWAS file
+
 panel_variant_id	effect_size	standard_error	frequency	sample_size
 chr1_731718_T_C_b38	0.039186	0.033355	0.1336	42921
 chr1_734349_T_C_b38	0.041351	0.034082	0.128868	42921
@@ -36,6 +38,8 @@ chr1_752566_G_A_b38	-0.018285	0.021551	0.845492	149758
 The supported eQTL file format is the one from the "allpairs" GTEX eQTL summary stats, that look like this:
 
 ```
+#sample eQTL file
+
 gene_id    variant_id    tss_distance    ma_samples    ma_count    maf    pval_nominal    slope    slope_se
 ENSG00000227232.5    chr1_13550_G_A_b38    -16003    19    19    0.0141791    0.84    0.15    0.07
 ENSG00000227232.5    chr1_14671_G_C_b38    -14882    17    17    0.0126866    0.17    -0.028   0.58
