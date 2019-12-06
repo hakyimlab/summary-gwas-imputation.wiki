@@ -57,8 +57,11 @@ python3 $REPO/gwas_parsing.py \
 
 An explanation is in order. 
 
--The arguments looking like `-output_column_map A1 effect_allele` merely specify how to convert column names between input GWAS and the desired output. So, they allow to convert to specific formats.
-- `-output_order` is just that: the order you want for the output columns.
+-The arguments looking like `-output_column_map A1 effect_allele` merely specify how to convert column names from input GWAS columns to a target column name. So, they allow to convert to specific formats. This argument can be specified multiple times, and states how to rename input columns, from an input name to a target column name.
+Although there is some flexibility to the naming, we recommend at least chromosome, position, allele and id columns to have the same output names.
+Please consider using this name conventions because some harmonization steps are only performed if the data has columns identified with the target names.
+- `-output_order` is just that: the order you want for the output columns. It also works as a filter:
+columns not mentioned here will be dropped.
 - `-split_column`: use this to split a column that contains a composite of values. In this example, the chromosomal coordinate is specified in each entry as `chr1:10507`, and it can be split into prettier columns.
 - `-lift_over` If a Liftover chain file is given, conversion to newer reference will be performed. This is optional.
 - `-snp_reference_metadata` a file with reference metadata. If the flag `METADATA` is passed, the file is expected to be the output [described here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation#variant-selectionvariant-metadata). This file is **optional**. If you provide such a file, the output will contain only entries successfully mapped to the reference data set. If your GWAS file has no frequency column (or missing values in it), frequencies will be filled with those found in the reference panel. Input variants are matched to the reference panel if they coincide in chromosome, position and reference/effect alleles. Swapped alleles (i.e GWAS states  `C T` and reference states `T C` suffer a `zscore` and `effect_size` change of sign, and frequency mapped to `1-f`)
