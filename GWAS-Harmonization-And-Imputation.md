@@ -59,7 +59,7 @@ An explanation is in order.
 
 -The arguments looking like `-output_column_map A1 effect_allele` merely specify how to convert column names from input GWAS columns to a target column name. So, they allow to convert to specific formats. This argument can be specified multiple times, and states how to rename input columns, from an input name to a target column name.
 Although there is some flexibility to the naming, we recommend at least chromosome, position, allele and id columns to have the output names stated here.
-Please consider using these name conventions because some (optional but important) harmonization steps are only performed if the data has columns identified with the target names.
+Please consider using these name conventions because some (optional but important) harmonization steps are only performed if the data has columns identified with these names.
 - `-output_order` is just that: the order you want for the output columns. It also works as a filter:
 columns not mentioned here will be dropped.
 - `-split_column`: use this to split a column that contains a composite of values. In this example, the chromosomal coordinate is specified in each entry as `chr1:10507`, and it can be split into prettier columns.
