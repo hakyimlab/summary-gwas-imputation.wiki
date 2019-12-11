@@ -58,7 +58,7 @@ python3 $REPO/gwas_parsing.py \
 An explanation is in order. 
 
 -The arguments looking like `-output_column_map A1 effect_allele` merely specify how to convert column names from input GWAS columns to a target column name. So, they allow to convert to specific formats. This argument can be specified multiple times, and states how to rename input columns, from an input name to a target column name.
-Although there is some flexibility to the naming, we recommend at least chromosome, position, allele and id columns to have the same output names.
+Although there is some flexibility to the naming, we recommend at least chromosome, position, allele and id columns to have the output names stated here.
 Please consider using this name conventions because some harmonization steps are only performed if the data has columns identified with the target names.
 - `-output_order` is just that: the order you want for the output columns. It also works as a filter:
 columns not mentioned here will be dropped.
