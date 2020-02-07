@@ -2,6 +2,10 @@
 
 To harmonize GWAS to standard formats, impute missing variants.
 
+# Tutorial
+
+For those that prefer to jump both feet in, there is a [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) here that explains how to harmonize and impute summary statistics using 1000 Genomes reference data, to integrate with GTEx v8 QTL data.
+
 # Prerequisites
 
 We assume the code in this repository to be downloaded somewhere, and a working python 3.5 installation with many dependencies (numpy, pandas, pyarrow, etc - see specific WIKI entry). We assume a UNIX+Bash environment with the following environment variables:
