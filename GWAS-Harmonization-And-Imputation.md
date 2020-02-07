@@ -17,7 +17,7 @@ DATA=/path/to/your/data
 
 In the following, feel free to replace `$REPO` and `$DATA` with the actual paths in your system.
 The following assumes GTEx data as genotype reference panel, which can't be freely shared.
-We have an alternative data set, publicly available and based on 1000 Genomes, [here](https://zenodo.org/record/3657902#.Xj2YHuF7m91).
+We have an alternative data set, publicly available and based on 1000 Genomes, [here](https://zenodo.org/record/3657902#.Xj2Zh-F7m90).
 
 We assume that a metadata file was generated, as specified in the *Variant selection* subsection [described here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation#variant-selectionvariant-metadata).
 
