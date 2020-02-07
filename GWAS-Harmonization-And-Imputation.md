@@ -16,7 +16,8 @@ DATA=/path/to/your/data
 ```
 
 In the following, feel free to replace `$REPO` and `$DATA` with the actual paths in your system.
-The application behind the following uses GTEx data as genotype reference panel.
+The following assumes GTEx data as genotype reference panel, which can't be freely shared.
+We have an alternative data set, publicly available and based on 1000 Genomes, [here](https://zenodo.org/deposit/3518299).
 
 We assume that a metadata file was generated, as specified in the *Variant selection* subsection [described here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation#variant-selectionvariant-metadata).
 
@@ -27,9 +28,9 @@ chromosome      start   end     name
 chr10   50325   50325   rs10221297
 . . .
 ```
-We used trimmed-down versions of the dbSNP files (like `http://hgdownload.cse.ucsc.edu/goldenpath/hg18/database/snp130.txt.gz`)
+We used trimmed-down versions of the dbSNP files (like `http://hgdownload.cse.ucsc.edu/goldenpath/hg18/database/snp130.txt.gz`). The end column is currently ignored.
 
--A Liftover chain: this files allows to map from an older GWAS human genome of choice to a newer reference genome. You can get those here: `http://hgdownload.cse.ucsc.edu/goldenpath/hg19/liftOver/`
+- A Liftover chain: this files allows to map from an older GWAS human genome of choice to a newer reference genome. You can get those here: `http://hgdownload.cse.ucsc.edu/goldenpath/hg19/liftOver/`
 
 # GWAS Summary Statistics harmonization
 
