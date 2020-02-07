@@ -6,7 +6,7 @@ You can find a wide array of assorted command line tools to perform genomic anal
 
 # Imputing GWAS summary statistics
 
-We make available [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) a complete tutorial, using a completely functional and freely available 1000 Genomes-based genotype panel.
+We make available [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) a complete tutorial, using a completely functional and freely available 1000 Genomes-based genotype panel ([here](https://zenodo.org/record/3657902#.Xj2Zh-F7m90)).
 
 Our application to GTEx data is detailed in the following posts:
 1) [assemble a genotype reference](https://github.com/hakyimlab/summary-gwas-imputation/wiki/Reference-Data-Set-Compilation)
