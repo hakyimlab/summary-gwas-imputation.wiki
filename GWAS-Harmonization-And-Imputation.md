@@ -115,7 +115,7 @@ This script takes as input a harmonized GWAS as in the previous section; and a r
 - `-regularization`: Use a Ridge-like regularization when inverting the covariance matrix (i.e. add a small number to the diagonal)
 - `frequency`: use only variants that exceed this MAF threshold.
 - `-sub_batches`: used to split an imputation job into smaller ones. This splits the list of available regions (or regions in this chromosome) into smaller subsets.
-- `-sub_batch`: which subset of regions to compute.
+- `-sub_batch`: which subset of regions to compute. It is zero-based, so must belong in the range `[0, sub_batches-1]`
 - `--keep_palindromic_imputation`: Option: report the imputed palindromic zscores.
 - `--use_palindromic_snps`: Option: keep palindromic snps in the input.
 - `--standardise_dosages`: Transform dosages to `N(0,1)` distribution. Effectively replaces covariance matrix with correlation matrix.
