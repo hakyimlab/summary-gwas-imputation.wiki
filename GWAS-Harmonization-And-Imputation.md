@@ -76,13 +76,17 @@ Other supported options are:
 - `--chromosome_format`: use this if your input GWAS only contains the chromosome number and you want to convert to `chr1` for example. Please note that this repository' tools mostly expect GWAS to have chromosomes in this format.
 - `--insert_value`: allows to add a new column to the output with a specific value. i.e.e `--insert_value n_cases 34840 --insert_value sample_size 149461` for a case/control study.
 
-We support from optional arguments concerning different weid cases in some GWAS out there:
+We support from optional arguments concerning different weird cases in some GWAS out there:
 
 - `-separator`: We expect GWAS columns to be split with tabs. Sometimes the GWAS are CSVs. Use this parameter if the GWAs is not tab-separated.
 - `-skip_until_header`: some GWAS files state they are gzip-compressed text files when they are not. they are actually tar.gz files with a wrong extension. Or they might had been gzipped with a buggy version of gzlib library (like the one used in older MAC OS; Apple, you stink). With this option, you instruct the code to skip the initial contents of a gzipped file until a particular string is found (i.e. the expected data header)
 - `-fill_from_snp_info`: use a SNP definition file (as specified in the prerequisites above, *SNP definition file*)) to fill the chromosomal coordinates of your file if they are missing.
 - `-enforce_numeric_columns`: I have ran across public GWAS that contain random strings in the results file. This flag will force `zscore`, `pvalue`, `beta`, `se`, `or` columns to be strictly numeric or `NA`.
 - `-input_pvalue_fix`: some gwas contain pvalues that are way too small for some platforms (i.e. `10^{-500}`). This will put a lower threhsold of resolution: smaller p-values will be converted to the specified value. The default is `10^-50`. Use `0` to disable this behavior.
+
+If odds ratios are reported instead of effect sizes (log(OR)) use the option `-output_column_map Odds_ratio or` (CHECK THIS)
+
+Options used for parsing the 114 GWAS used in the GTEx GWAS subgroups can be found [here](https://github.com/hakyimlab/gtex-miscellaneous-processing/blob/master/src/badger_scripts/gwas_parsing/gwas_parameters.yaml)
 
 # GWAS summary stats imputation
 
