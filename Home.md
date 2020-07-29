@@ -1,6 +1,8 @@
 Help!
 
-We desperately need someone to document this stuff! This [tutorial in this repo's wiki](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation) and another one in the [MetaXcan wiki](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS)
+We desperately need someone to document this stuff! 
+
+In the meantime, use this tutorial [in this repo's wiki](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation) and another one in the [MetaXcan wiki](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS). Additional options used by the GTEx GWAS subgroup [here](https://github.com/hakyimlab/gtex-miscellaneous-processing/blob/master/src/badger_scripts/gwas_parsing/gwas_parameters.yaml) can be helpful.
 
 You can find a wide array of assorted command line tools to perform genomic analysis on different analysis. Most tools are concerned with integration of GWAS summary statistics and eQTLs.
 
